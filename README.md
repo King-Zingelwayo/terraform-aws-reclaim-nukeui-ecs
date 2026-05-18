@@ -20,7 +20,8 @@ It can optionally create an Application Load Balancer, use AWS S3 Files for pers
 
 ```hcl
 module "reclaim" {
-  source = "../../modules/reclaim-ecs"
+ source  = "King-Zingelwayo/reclaim-nukeui-ecs/aws"
+ version = "1.0.0"
 
   name = "reclaim"
 
@@ -34,12 +35,6 @@ module "reclaim" {
     container_port = 8080
     log_level  = "info"
     aws_region = var.aws_region
-
-    environment = [
-      { name = "AWS_SDK_LOAD_CONFIG", value = "1" },
-      { name = "AWS_SHARED_CREDENTIALS_FILE", value = "/home/nonroot/.aws/credentials" },
-      { name = "AWS_CONFIG_FILE", value = "/home/nonroot/.aws/config" },
-    ]
   }
 
   target_account_role_arns = [
@@ -54,7 +49,8 @@ This is the recommended configuration for production because it stores the SQLit
 
 ```hcl
 module "reclaim" {
-  source = "../../modules/reclaim-ecs"
+  source  = "King-Zingelwayo/reclaim-nukeui-ecs/aws"
+  version = "1.0.0"
 
   name = "reclaim"
 
@@ -88,7 +84,8 @@ Use this when you are testing or do not need persistence across task restarts. N
 
 ```hcl
 module "reclaim" {
-  source = "../../modules/reclaim-ecs"
+  source  = "King-Zingelwayo/reclaim-nukeui-ecs/aws"
+  version = "1.0.0"
 
   name = "reclaim"
 
