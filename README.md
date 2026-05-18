@@ -29,7 +29,7 @@ module "reclaim" {
   subnet_ids = var.private_subnet_ids
 
   task_definition = {
-    image      = "docker.io/indlovucloud/reclaim:latest"
+    image      = "docker.io/indlovucloud/reclaim-aws-nukeui:latest"
     cpu        = 512
     memory     = 1024
     container_port = 8080
@@ -63,7 +63,7 @@ module "reclaim" {
   certificate_arn = var.certificate_arn
 
   task_definition = {
-    image      = "docker.io/indlovucloud/reclaim:latest"
+    image      = "docker.io/indlovucloud/reclaim-aws-nukeui:latest"
     cpu        = 512
     memory     = 1024
     container_port = 8080
@@ -98,7 +98,7 @@ module "reclaim" {
   certificate_arn = var.certificate_arn
 
   task_definition = {
-    image      = "docker.io/indlovucloud/reclaim:latest"
+    image      = "docker.io/indlovucloud/reclaim-aws-nukeui:latest"
     cpu        = 512
     memory     = 1024
     container_port = 8080
